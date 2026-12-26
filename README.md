@@ -1,4 +1,4 @@
-# Keyif Katalog
+# Keyif TV
 
 TMDB verileriyle çalışan, tek dosyalık bir film ve dizi katalog sitesi. Video oynatmaz; film ve dizilerin bilgilerini, afişlerini, fragmanlarını ve Türkiye'de abonelikle izlenebileceği platformları gösterir.
 
