@@ -119,7 +119,10 @@ const REGION = "TR";
 let apiKey = localStorage.getItem("tmdb_key") || "";
 let mode = "trending-movie";
 let genres = {};
-
+const MY_VIDEOS = [
+  { id: "abc123XYZ", title: "Birinci video" },
+  { id: "def456UVW", title: "İkinci video" },
+];
 function init() {
   if (!apiKey) {
     document.getElementById("setup").style.display = "block";
@@ -164,6 +167,8 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
   t.classList.add("active");
   mode = t.dataset.mode;
+  document.querySelector(".filters").style.display = mode === "my-videos" ? "none" : "flex";
+  if (mode === "my-videos") return showMyVideos();
   document.getElementById("q").value = "";
   loadGenres().then(loadList);
 }));
