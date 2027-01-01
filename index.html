@@ -119,11 +119,7 @@
   <div class="section-title">Kanallar</div>
   <div class="list" id="list"></div>
 
-  <div class="section-title">Kendi yayın adresinizi ekleyin</div>
-  <div class="add">
-    <input type="url" id="customUrl" placeholder="https://... (.mp3, .aac veya .m3u8 yayın adresi girin)">
-    <button class="text" id="addBtn">Ekle</button>
-  </div>
+  
   <div class="hint">
     © 2026 Radyo Keyif. Tüm hakları saklıdır.
   </div>
@@ -165,7 +161,7 @@
   const logo    = document.getElementById("logo");
   const playBtn = document.getElementById("playBtn");
   const volume  = document.getElementById("volume");
-  const custom  = document.getElementById("customUrl");
+  
 
   let current = -1;
   let wantPlay = false;
@@ -240,14 +236,7 @@
 
   volume.addEventListener("input", () => { audio.volume = parseFloat(volume.value); });
 
-  document.getElementById("addBtn").addEventListener("click", () => {
-    const url = custom.value.trim();
-    if (!/^https?:\/\//i.test(url)) { status.textContent = "Lütfen geçerli bir adres girin (https:// ile başlamalı)."; return; }
-    const name = "Özel yayın " + (stations.filter(s => s.custom).length + 1);
-    stations.push({ name, url, custom: true });
-    custom.value = "";
-    selectStation(stations.length - 1, true);
-  });
+  
 
   audio.addEventListener("playing", () => {
     status.textContent = "Canlı yayın çalıyor";
